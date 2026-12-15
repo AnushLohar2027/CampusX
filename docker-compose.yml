@@ -1,0 +1,32 @@
+# Development services. Stage 1 only needs the database and the fake mail inbox.
+# Backend, ai-service and frontend containers are added in later stages.
+services:
+  postgres:
+    image: postgres:16
+    container_name: campusx-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - campusx_pgdata:/var/lib/postgresql/data   # data survives container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Catches every email the app sends (OTP, password reset, reminders).
+  mailpit:
+    image: axllent/mailpit
+    container_name: campusx-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"   # web inbox
+      - "1025:1025"   # SMTP the backend will send to
+
+volumes:
+  campusx_pgdata:

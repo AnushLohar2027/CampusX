@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Grounded Design Tokens (Reference Screenshots + CampusX UI/UX Spec) */
+  --cx-canvas: #f8fafc;
+  --cx-surface: #ffffff;
+  --cx-surface-muted: #f1f5f9;
+  --cx-border: #e2e8f0;
+  --cx-border-subtle: #edf2f7;
+
+  --cx-text-primary: #0f172a;
+  --cx-text-secondary: #475569;
+  --cx-text-muted: #94a3b8;
+
+  --cx-navy-deep: #132864;
+  --cx-navy-mid: #1a378a;
+  --cx-royal-blue: #1d4ed8;
+  --cx-blue-soft: #eff6ff;
+  --cx-violet-cta: #7c3aed;
+  --cx-violet-hover: #6d28d9;
+  --cx-cyan: #0ea5e9;
+  --cx-mint: #10b981;
+  --cx-amber: #f59e0b;
+  --cx-rose: #f43f5e;
+
+  --cx-radius-card: 16px;
+  --cx-radius-inner: 12px;
+  --cx-radius-pill: 9999px;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--cx-canvas);
+    color: var(--cx-text-primary);
+  }
+}
+
+.schedule-pastel-header {
+  background: linear-gradient(
+    90deg,
+    #eaf2ff 0%,
+    #e2f7eb 48%,
+    #d6f5d6 68%,
+    #d4d8f7 100%
+  );
+}
+
+.hero-navy-banner {
+  background: linear-gradient(105deg, #132864 0%, #1a378a 52%, #1d409e 100%);
+}
+
+.promo-soft-gradient {
+  background: linear-gradient(135deg, #ffffff 35%, #eef4ff 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

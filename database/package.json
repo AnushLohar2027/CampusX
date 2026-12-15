@@ -1,0 +1,17 @@
+{
+  "name": "campusx-database",
+  "private": true,
+  "type": "module",
+  "description": "Migration and seed runner for the CampusX PostgreSQL database",
+  "scripts": {
+    "migrate": "node scripts/run.mjs migrate",
+    "seed": "node scripts/run.mjs seed",
+    "reset": "node scripts/run.mjs reset",
+    "test:db": "node scripts/run.mjs test",
+    "setup": "node scripts/run.mjs migrate && node scripts/run.mjs seed"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  }
+}
