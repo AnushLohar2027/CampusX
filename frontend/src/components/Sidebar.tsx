@@ -135,6 +135,21 @@ export function Sidebar({
         )}
       </div>
 
+      {/* Expand button at top when collapsed */}
+      {!expanded && (
+        <div className="px-3 pb-1.5">
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            className="mx-auto flex h-9 w-10 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+          >
+            <PanelLeft className="h-[18px] w-[18px]" />
+          </button>
+        </div>
+      )}
+
       {/* Search bar (expanded) or search icon button (collapsed) */}
       <div className="px-3 pb-3">
         {expanded ? (
@@ -356,17 +371,6 @@ export function Sidebar({
             </>
           )}
         </button>
-
-        {!expanded && (
-          <button
-            type="button"
-            onClick={onToggleExpand}
-            className="mt-1.5 flex w-full items-center justify-center rounded-lg py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-            title="Expand sidebar"
-          >
-            <PanelLeft className="h-4 w-4" />
-          </button>
-        )}
       </div>
     </aside>
   );

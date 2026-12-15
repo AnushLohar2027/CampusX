@@ -11,15 +11,17 @@ import {
   Trophy,
 } from 'lucide-react';
 import type { RoleDashboardData } from '../data/stage3MockData';
+import type { Role } from '../types/auth';
 
 interface RightRailProps {
   data: RoleDashboardData;
+  role: Role;
   onNavigate: (viewId: string) => void;
 }
 
 type TrackerTab = 'monthly' | 'leaderboard' | 'badges';
 
-export function RightRail({ data, onNavigate }: RightRailProps) {
+export function RightRail({ data, role, onNavigate }: RightRailProps) {
   const [tab, setTab] = useState<TrackerTab>('leaderboard');
 
   return (
@@ -117,7 +119,17 @@ export function RightRail({ data, onNavigate }: RightRailProps) {
 
               <button
                 type="button"
-                onClick={() => onNavigate('attendance')}
+                onClick={() =>
+                  onNavigate(
+                    role === 'TEACHER'
+                      ? 'rollcall'
+                      : role === 'HOD'
+                        ? 'approvals'
+                        : role === 'ADMIN'
+                          ? 'system'
+                          : 'attendance',
+                  )
+                }
                 className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue-600 hover:text-blue-700"
               >
                 <span>View</span>

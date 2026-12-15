@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -20,6 +20,25 @@ export function ScheduleTimelineCard({ weeks }: ScheduleTimelineCardProps) {
   const [weekDropdownOpen, setWeekDropdownOpen] = useState(false);
   const [completedOverrides, setCompletedOverrides] = useState<Record<string, boolean>>({});
   const [activeItem, setActiveItem] = useState<TimelineItem | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!weekDropdownOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setWeekDropdownOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setWeekDropdownOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onClick);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onClick);
+    };
+  }, [weekDropdownOpen]);
 
   const currentWeek = weeks.find((w) => w.id === selectedWeekId) ?? weeks[0];
   if (!currentWeek) return null;
@@ -44,7 +63,7 @@ export function ScheduleTimelineCard({ weeks }: ScheduleTimelineCardProps) {
           </h3>
         </div>
 
-        <div className="relative flex flex-col items-end">
+        <div ref={dropdownRef} className="relative flex flex-col items-end">
           <button
             type="button"
             onClick={() => setWeekDropdownOpen((o) => !o)}

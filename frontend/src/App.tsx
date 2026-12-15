@@ -5,6 +5,7 @@ import { ROLE_DASHBOARD_DATA } from './data/stage3MockData';
 import { AuthPages } from './components/AuthPages';
 import { Sidebar } from './components/Sidebar';
 import { HeroBannerCarousel } from './components/HeroBannerCarousel';
+import { KpiStrip } from './components/KpiStrip';
 import { ScheduleTimelineCard } from './components/ScheduleTimelineCard';
 import { RightRail } from './components/RightRail';
 import { ChatbotWidget } from './components/ChatbotWidget';
@@ -124,8 +125,8 @@ function WorkspaceShell() {
               {/* Subtle mode indicator + sidebar toggle helper */}
               <div className="flex items-center gap-2">
                 {mode === 'preview' && (
-                  <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-card">
-                    {activeRole} • Stage 3 Preview
+                  <span className="rounded-full border border-blue-200 bg-blue-50/80 px-3 py-1 text-[11px] font-semibold text-blue-700">
+                    {activeRole} • Interactive Preview
                   </span>
                 )}
               </div>
@@ -133,6 +134,7 @@ function WorkspaceShell() {
 
             {activeNav === 'home' ? (
               <>
+                <KpiStrip role={activeRole} onNavigate={handleSelectNav} />
                 <HeroBannerCarousel
                   slides={data.heroSlides}
                   onNavigate={handleSelectNav}
@@ -150,7 +152,7 @@ function WorkspaceShell() {
           </div>
 
           {/* Right Rail */}
-          <RightRail data={data} onNavigate={handleSelectNav} />
+          <RightRail data={data} role={activeRole} onNavigate={handleSelectNav} />
         </div>
       </main>
 

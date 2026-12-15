@@ -96,5 +96,13 @@ BEGIN
   EXCEPTION WHEN unique_violation THEN ok := true; END;
   IF NOT ok THEN RAISE EXCEPTION 'FAIL: two active enrolments accepted'; END IF;
   RAISE NOTICE 'PASS one active enrolment';
+
+  -- 9. Lowering assessments.max_marks below an existing mark is rejected.
+  ok := false;
+  BEGIN
+    UPDATE assessments SET max_marks = 10 WHERE id = asmt;
+  EXCEPTION WHEN check_violation THEN ok := true; END;
+  IF NOT ok THEN RAISE EXCEPTION 'FAIL: max_marks lowered below existing mark'; END IF;
+  RAISE NOTICE 'PASS max_marks reduction guard';
 END $$;
 ROLLBACK;
